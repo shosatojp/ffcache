@@ -32,11 +32,11 @@ $(BUILDDIR)/%.o: $(SRCDIR)/%.cpp
 	$(CXX) -fPIC $(CCOPT) -MMD -MP -c -o $@ $<
 
 $(PYTARGET): $(PYOBJS)
-	$(CXX) $(CCOPT) -fPIC -shared $^ $(LIB) -o $@
+	$(CXX) $(CCOPT) -fPIC -shared $^ $(LIB) -o $@ -lstdc++fs
 
 $(TARGET): $(OBJS)
 	-@mkdir -p bin
-	$(CXX) $(CCOPT) $^ -o $@
+	$(CXX) $(CCOPT) $^ -o $@ -lstdc++fs
 
 clean:
 	rm -rfv $(TARGET) $(BINDIR) $(BUILDDIR)
